@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shunkan Photography Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* --- GLOBAL STYLES & VARIABLES --- */
+        :root {
+            --color-dark: #0A0A0A; /* Deep Black */
+            --color-light: #F0F0F0; /* Off-White */
+            --color-accent: #FF5722; /* Burnt Orange for contrast */
+            --font-primary: 'Montserrat', sans-serif;
+            --font-size-base: 1.1rem;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-primary);
+            background-color: var(--color-dark);
+            color: var(--color-light);
+            line-height: 1.6;
+            padding-top: 80px; /* Space for fixed header */
+        }
+
+        h1 {
+            font-size: 3rem;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+        }
+
+        h2 {
+            font-size: 2.2rem;
+            margin-bottom: 2rem;
+            color: var(--color-accent);
+            text-align: center;
+            text-transform: uppercase;
+        }
+
+        a {
+            color: var(--color-light);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        a:hover {
+            color: var(--color-accent);
+        }
+
+        /* --- HEADER & NAVIGATION --- */
+        header {
+            background-color: rgba(10, 10, 10, 0.95);
+            color: var(--color-light);
+            padding: 1.5rem 3rem;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.5);
+        }
+
+        .logo a {
+            font-weight: 700;
+            font-size: 1.5rem;
+            letter-spacing: 2px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+        }
+
+        nav ul li {
+            margin-left: 2rem;
+        }
+
+        nav ul li a {
+            text-transform: uppercase;
+            font-weight: 400;
+            padding-bottom: 5px;
+            border-bottom: 2px solid transparent;
+        }
+
+        nav ul li a:hover {
+            border-bottom: 2px solid var(--color-accent);
+        }
+
+        /* --- SECTION BASE STYLES --- */
+        section {
+            padding: 5rem 3rem;
+            min-height: 100vh;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* --- HOME SECTION --- */
+        #home {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background-image: linear-gradient(rgba(0, 0, 0, 0.6), var(--color-dark)), url('https://via.placeholder.com/1600x900/1A1A1A/FFFFFF?text=HIGH+CONTRAST+HERO+IMAGE'); /* Placeholder Image */
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .hero-content {
+            z-index: 10;
+        }
+
+        .tagline {
+            font-size: 1.5rem;
+            margin-top: 1rem;
+            color: var(--color-light);
+            font-weight: 400;
+        }
+
+        /* --- PORTFOLIO GRID (WEDDING, FASHION, FAMILY) --- */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .image-block {
+            aspect-ratio: 4/3;
+            background-color: #1a1a1a; /* Dark gray for placeholder */
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            overflow: hidden;
+            position: relative;
+            transition: transform 0.3s ease, border-color 0.3s;
+        }
+
+        .image-block:hover {
+            transform: scale(1.03);
+            border-color: var(--color-accent);
+            cursor: pointer;
+        }
+
+        .image-block span {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 1rem;
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            text-align: center;
+            padding: 2rem 3rem;
+            background-color: var(--color-dark);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+        }
+
+        /* --- RESPONSIVENESS --- */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                padding: 1rem 1.5rem;
+            }
+
+            .logo {
+                margin-bottom: 1rem;
+            }
+
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            nav ul li {
+                margin: 0.5rem 0;
+            }
+
+            body {
+                padding-top: 120px;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            h2 {
+                font-size: 1.8rem;
+            }
+
+            section {
+                padding: 3rem 1.5rem;
+            }
+
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <a href="#home">Shunkan</a>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#wedding">Wedding</a></li>
+                <li><a href="#fashion">Fashion</a></li>
+                <li><a href="#family">Family</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="home">
+        <div class="hero-content">
+            <h1>Shunkan Photography</h1>
+            <p class="tagline">Capturing the High-Contrast Moment, Forever.</p>
+        </div>
+    </section>
+
+    <section id="wedding">
+        <h2>Wedding Portfolio</h2>
+        <div class="portfolio-grid">
+            <div class="image-block"><span>Wedding Photo 1</span></div>
+            <div class="image-block"><span>Wedding Photo 2</span></div>
+            <div class="image-block"><span>Wedding Photo 3</span></div>
+            <div class="image-block"><span>Wedding Photo 4</span></div>
+            <div class="image-block"><span>Wedding Photo 5</span></div>
+            <div class="image-block"><span>Wedding Photo 6</span></div>
+        </div>
+    </section>
+
+    <section id="fashion">
+        <h2>Fashion Portfolio</h2>
+        <div class="portfolio-grid">
+            <div class="image-block"><span>Fashion Photo 1</span></div>
+            <div class="image-block"><span>Fashion Photo 2</span></div>
+            <div class="image-block"><span>Fashion Photo 3</span></div>
+            <div class="image-block"><span>Fashion Photo 4</span></div>
+            <div class="image-block"><span>Fashion Photo 5</span></div>
+            <div class="image-block"><span>Fashion Photo 6</span></div>
+        </div>
+    </section>
+
+    <section id="family">
+        <h2>Family Portfolio</h2>
+        <div class="portfolio-grid">
+            <div class="image-block"><span>Family Photo 1</span></div>
+            <div class="image-block"><span>Family Photo 2</span></div>
+            <div class="image-block"><span>Family Photo 3</span></div>
+            <div class="image-block"><span>Family Photo 4</span></div>
+            <div class="image-block"><span>Family Photo 5</span></div>
+            <div class="image-block"><span>Family Photo 6</span></div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Shunkan Photography. All rights reserved. | Developed using Gemini AI.</p>
+    </footer>
+
+</body>
+</html>
